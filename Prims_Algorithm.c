@@ -1,22 +1,3 @@
-/*
- * Prims_Algorithm.c
- *
- * Finds a Minimum Spanning Tree (MST) of a connected, weighted,
- * undirected graph using Prim's algorithm:
- *   1. Start with an arbitrary vertex (vertex 0) in the tree.
- *   2. Repeatedly find the lowest-weight edge connecting a vertex
- *      already in the tree to a vertex not yet in the tree.
- *   3. Add that edge and vertex to the tree; repeat until all
- *      vertices are included.
- *
- * This implementation uses an adjacency matrix, so it is simplest
- * for dense graphs. A value of 0 means "no edge," so edge weights
- * must be positive integers.
- *
- * Time complexity : O(V^2) with an adjacency matrix.
- * Space complexity: O(V^2) for the matrix.
- */
-
 #include <stdio.h>
 
 #define MAX_VERTICES 100
@@ -52,8 +33,6 @@ int main(void) {
         u = -1;
         v = -1;
 
-        /* Scan every edge from a vertex already in the tree to one
-           that is not, keeping the cheapest one found. */
         for (i = 0; i < n; i++) {
             if (!in_tree[i]) {
                 continue;
