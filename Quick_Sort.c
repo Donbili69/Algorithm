@@ -1,21 +1,3 @@
-/*
- * Quick_Sort.c
- *
- * Sorts an array of integers in ascending order using quicksort, a
- * divide-and-conquer algorithm:
- *   1. Pick a pivot (here, the last element of the current range).
- *   2. Partition the range so elements <= pivot come before it and
- *      elements > pivot come after it; the pivot lands in its final
- *      sorted position.
- *   3. Recursively sort the sub-ranges to the left and right of the
- *      pivot.
- *
- * Time complexity : O(n log n) average case, O(n^2) worst case
- *                    (e.g. already-sorted input with this pivot
- *                    choice).
- * Space complexity: O(log n) average recursion stack depth.
- */
-
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
@@ -26,8 +8,6 @@ static void swap(int *x, int *y) {
     *y = t;
 }
 
-/* Lomuto partition scheme: places pivot (a[high]) in its correct
-   sorted position and returns that position. */
 static int partition(int a[], int low, int high) {
     int pivot = a[high];
     int i = low - 1;
