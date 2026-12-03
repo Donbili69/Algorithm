@@ -1,57 +1,70 @@
+/*
+ * Merge_Sort.c
+ * Sorts integers by recursively dividing the array and merging sorted halves.
+ * Time: O(n log n) because each of log n levels processes n values; space:
+ * O(n) for the temporary array used during merging.
+ */
+
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
 
-static void merge(int a[], int temp[], int left, int mid, int right) {
-    int i = left, j = mid + 1, k = left;
+static void merge(int values[], int temporary[], int left, int middle, int right) {
+    int left_index = left;
+    int right_index = middle + 1;
+    int output_index = left;
 
-    while (i <= mid && j <= right) {
-        temp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];
+    /* Taking the smaller front value keeps the merged range ordered. */
+    while (left_index <= middle && right_index <= right) {
+        temporary[output_index++] = (values[left_index] <= values[right_index])
+            ? values[left_index++]
+            : values[right_index++];
     }
-    while (i <= mid) {
-        temp[k++] = a[i++];
+    while (left_index <= middle) {
+        temporary[output_index++] = values[left_index++];
     }
-    while (j <= right) {
-        temp[k++] = a[j++];
+    while (right_index <= right) {
+        temporary[output_index++] = values[right_index++];
     }
-    for (i = left; i <= right; i++) {
-        a[i] = temp[i];
+    for (left_index = left; left_index <= right; left_index++) {
+        values[left_index] = temporary[left_index];
     }
 }
 
-static void merge_sort(int a[], int temp[], int left, int right) {
+static void merge_sort(int values[], int temporary[], int left, int right) {
     if (left >= right) {
         return;
     }
-    int mid = left + (right - left) / 2;
-    merge_sort(a, temp, left, mid);
-    merge_sort(a, temp, mid + 1, right);
-    merge(a, temp, left, mid, right);
+    int middle = left + (right - left) / 2;
+    merge_sort(values, temporary, left, middle);
+    merge_sort(values, temporary, middle + 1, right);
+    merge(values, temporary, left, middle, right);
 }
 
 int main(void) {
-    int a[MAX_ELEMENTS], temp[MAX_ELEMENTS];
-    int n, i;
+    int values[MAX_ELEMENTS], temporary[MAX_ELEMENTS];
+    int element_count, index;
 
-    printf("Enter number of elements (1-%d): ", MAX_ELEMENTS);
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_ELEMENTS) {
+    printf("Enter number of elements (1-100): ");
+    if (scanf("%d", &element_count) != 1 || element_count < 1 ||
+        element_count > MAX_ELEMENTS) {
         printf("Invalid size.\n");
         return 1;
     }
 
-    printf("Enter %d integers: ", n);
-    for (i = 0; i < n; i++) {
-        if (scanf("%d", &a[i]) != 1) {
+    printf("Enter %d integers: ", element_count);
+    for (index = 0; index < element_count; index++) {
+        if (scanf("%d", &values[index]) != 1) {
             printf("Invalid input.\n");
             return 1;
         }
     }
 
-    merge_sort(a, temp, 0, n - 1);
+    merge_sort(values, temporary, 0, element_count - 1);
 
     printf("Sorted array: ");
-    for (i = 0; i < n; i++) {
-        printf("%d ", a[i]);
+    for (index = 0; index < element_count; index++) {
+        printf("%d ", values[index]);
     }
     printf("\n");
 
