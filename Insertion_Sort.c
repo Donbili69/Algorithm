@@ -1,17 +1,3 @@
-/*
- * Insertion_Sort.c
- *
- * Sorts an array of integers in ascending order using insertion sort.
- * The array is conceptually split into a sorted left portion and an
- * unsorted right portion. Each iteration takes the next unsorted
- * element ("key") and shifts larger sorted elements right until the
- * key's correct position is found.
- *
- * Time complexity : O(n^2) average and worst case, O(n) best case
- *                    (already-sorted input).
- * Space complexity: O(1) extra space (sorts in place).
- */
-
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
@@ -38,7 +24,6 @@ int main(void) {
         key = a[i];
         j = i - 1;
 
-        /* Shift every element greater than key one position right. */
         while (j >= 0 && a[j] > key) {
             a[j + 1] = a[j];
             j--;
