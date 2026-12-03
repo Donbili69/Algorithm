@@ -1,44 +1,54 @@
+/*
+ * Bubble_Sort.c
+ * Sorts integers in ascending order by swapping adjacent out-of-order values;
+ * it stops after a pass with no swaps because the array is already sorted.
+ * Time: O(n^2) average/worst and O(n) best due to early exit; space: O(1)
+ * because the values are sorted in place.
+ */
+
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
 
 int main(void) {
-    int a[MAX_ELEMENTS];
-    int n, i, j, temp;
+    int values[MAX_ELEMENTS];
+    int element_count, i, j, temporary;
     int swapped;
 
-    printf("Enter number of elements (1-%d): ", MAX_ELEMENTS);
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_ELEMENTS) {
+    printf("Enter number of elements (1-100): ");
+    if (scanf("%d", &element_count) != 1 || element_count < 1 ||
+        element_count > MAX_ELEMENTS) {
         printf("Invalid size.\n");
         return 1;
     }
 
-    printf("Enter %d integers: ", n);
-    for (i = 0; i < n; i++) {
-        if (scanf("%d", &a[i]) != 1) {
+    printf("Enter %d integers: ", element_count);
+    for (i = 0; i < element_count; i++) {
+        if (scanf("%d", &values[i]) != 1) {
             printf("Invalid input.\n");
             return 1;
         }
     }
 
-    for (i = 0; i < n - 1; i++) {
+    for (i = 0; i < element_count - 1; i++) {
         swapped = 0;
-        for (j = 0; j < n - 1 - i; j++) {
-            if (a[j] > a[j + 1]) {
-                temp = a[j];
-                a[j] = a[j + 1];
-                a[j + 1] = temp;
+        for (j = 0; j < element_count - 1 - i; j++) {
+            if (values[j] > values[j + 1]) {
+                temporary = values[j];
+                values[j] = values[j + 1];
+                values[j + 1] = temporary;
                 swapped = 1;
             }
         }
+        /* No swaps means every adjacent pair is already ordered. */
         if (!swapped) {
             break;
         }
     }
 
     printf("Sorted array: ");
-    for (i = 0; i < n; i++) {
-        printf("%d ", a[i]);
+    for (i = 0; i < element_count; i++) {
+        printf("%d ", values[i]);
     }
     printf("\n");
 
