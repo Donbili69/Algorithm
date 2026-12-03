@@ -1,59 +1,68 @@
+/*
+ * Quick_Sort.c
+ * Sorts integers by partitioning around the last value and recursively sorting
+ * both sides. Time: O(n log n) average and O(n^2) worst when partitions are
+ * unbalanced; space: O(log n) average and O(n) worst for recursion.
+ */
+
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
 
-static void swap(int *x, int *y) {
-    int t = *x;
-    *x = *y;
-    *y = t;
+static void swap(int *first_value, int *second_value) {
+    int temporary_value = *first_value;
+    *first_value = *second_value;
+    *second_value = temporary_value;
 }
 
-static int partition(int a[], int low, int high) {
-    int pivot = a[high];
-    int i = low - 1;
-    int j;
+static int partition(int values[], int low_index, int high_index) {
+    int pivot = values[high_index];
+    int boundary_index = low_index - 1;
+    int scan_index;
 
-    for (j = low; j < high; j++) {
-        if (a[j] <= pivot) {
-            i++;
-            swap(&a[i], &a[j]);
+    for (scan_index = low_index; scan_index < high_index; scan_index++) {
+        if (values[scan_index] <= pivot) {
+            boundary_index++;
+            swap(&values[boundary_index], &values[scan_index]);
         }
     }
-    swap(&a[i + 1], &a[high]);
-    return i + 1;
+    /* Put the pivot between values no greater than it and larger values. */
+    swap(&values[boundary_index + 1], &values[high_index]);
+    return boundary_index + 1;
 }
 
-static void quick_sort(int a[], int low, int high) {
-    if (low < high) {
-        int p = partition(a, low, high);
-        quick_sort(a, low, p - 1);
-        quick_sort(a, p + 1, high);
+static void quick_sort(int values[], int low_index, int high_index) {
+    if (low_index < high_index) {
+        int pivot_index = partition(values, low_index, high_index);
+        quick_sort(values, low_index, pivot_index - 1);
+        quick_sort(values, pivot_index + 1, high_index);
     }
 }
 
 int main(void) {
-    int a[MAX_ELEMENTS];
-    int n, i;
+    int values[MAX_ELEMENTS];
+    int element_count, index;
 
-    printf("Enter number of elements (1-%d): ", MAX_ELEMENTS);
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_ELEMENTS) {
+    printf("Enter number of elements (1-100): ");
+    if (scanf("%d", &element_count) != 1 || element_count < 1 ||
+        element_count > MAX_ELEMENTS) {
         printf("Invalid size.\n");
         return 1;
     }
 
-    printf("Enter %d integers: ", n);
-    for (i = 0; i < n; i++) {
-        if (scanf("%d", &a[i]) != 1) {
+    printf("Enter %d integers: ", element_count);
+    for (index = 0; index < element_count; index++) {
+        if (scanf("%d", &values[index]) != 1) {
             printf("Invalid input.\n");
             return 1;
         }
     }
 
-    quick_sort(a, 0, n - 1);
+    quick_sort(values, 0, element_count - 1);
 
     printf("Sorted array: ");
-    for (i = 0; i < n; i++) {
-        printf("%d ", a[i]);
+    for (index = 0; index < element_count; index++) {
+        printf("%d ", values[index]);
     }
     printf("\n");
 
