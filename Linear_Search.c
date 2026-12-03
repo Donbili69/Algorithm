@@ -1,14 +1,3 @@
-/*
- * Linear_Search.c
- *
- * Searches for a target value in an array by checking each element
- * in order, from the first to the last, until a match is found or
- * the array is exhausted. Works on both sorted and unsorted data.
- *
- * Time complexity : O(n) worst case (target at the end or absent).
- * Space complexity: O(1) extra space.
- */
-
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
