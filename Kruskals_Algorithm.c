@@ -1,20 +1,3 @@
-/*
- * Kruskals_Algorithm.c
- *
- * Finds a Minimum Spanning Tree (MST) of a connected, weighted,
- * undirected graph using Kruskal's algorithm:
- *   1. Sort all edges by weight, ascending.
- *   2. Walk the sorted edges, adding an edge to the MST only if it
- *      connects two vertices that are not already in the same
- *      component (checked/merged via a Disjoint Set Union, a.k.a.
- *      union-find, with union-by-rank and path compression).
- *   3. Stop once (n - 1) edges have been chosen, or report that the
- *      graph is disconnected if fewer edges were available.
- *
- * Time complexity : O(E log E), dominated by sorting the edge list.
- * Space complexity: O(V + E).
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -28,8 +11,6 @@ typedef struct {
 static int parent[MAX_VERTICES];
 static int rank_of[MAX_VERTICES];
 
-/* Finds the representative ("root") of x's set, compressing the
-   path along the way so future lookups are faster. */
 static int find_set(int x) {
     if (parent[x] != x) {
         parent[x] = find_set(parent[x]);
@@ -37,9 +18,6 @@ static int find_set(int x) {
     return parent[x];
 }
 
-/* Merges the sets containing a and b. Returns 1 if they were
-   different sets (merge happened), 0 if they were already joined
-   (which would mean this edge creates a cycle). */
 static int union_set(int a, int b) {
     a = find_set(a);
     b = find_set(b);
