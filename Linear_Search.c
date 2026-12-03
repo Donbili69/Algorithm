@@ -1,20 +1,28 @@
+/*
+ * Linear_Search.c
+ * Searches values in input order and stops at the first match or the end.
+ * Time: O(n) worst case because every value may be checked; space: O(1)
+ * because only a fixed number of variables are used.
+ */
+
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
 
 int main(void) {
-    int a[MAX_ELEMENTS];
-    int n, i, target, found_index = -1;
+    int values[MAX_ELEMENTS];
+    int element_count, index, target, found_index = -1;
 
-    printf("Enter number of elements (1-%d): ", MAX_ELEMENTS);
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_ELEMENTS) {
+    printf("Enter number of elements (1-100): ");
+    if (scanf("%d", &element_count) != 1 || element_count < 1 ||
+        element_count > MAX_ELEMENTS) {
         printf("Invalid size.\n");
         return 1;
     }
 
-    printf("Enter %d integers: ", n);
-    for (i = 0; i < n; i++) {
-        if (scanf("%d", &a[i]) != 1) {
+    printf("Enter %d integers: ", element_count);
+    for (index = 0; index < element_count; index++) {
+        if (scanf("%d", &values[index]) != 1) {
             printf("Invalid input.\n");
             return 1;
         }
@@ -26,9 +34,9 @@ int main(void) {
         return 1;
     }
 
-    for (i = 0; i < n; i++) {
-        if (a[i] == target) {
-            found_index = i;
+    for (index = 0; index < element_count; index++) {
+        if (values[index] == target) {
+            found_index = index;
             break;
         }
     }
