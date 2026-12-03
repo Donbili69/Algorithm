@@ -1,17 +1,3 @@
-/*
- * Selection_Sort.c
- *
- * Sorts an array of integers in ascending order using selection
- * sort. On each pass, it finds the smallest element in the unsorted
- * remainder of the array and swaps it into the next position of the
- * sorted prefix.
- *
- * Time complexity : O(n^2) in the best, average, and worst case,
- *                    since the remaining elements are always
- *                    scanned fully regardless of input order.
- * Space complexity: O(1) extra space (sorts in place).
- */
-
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
