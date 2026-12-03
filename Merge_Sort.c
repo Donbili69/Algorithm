@@ -1,24 +1,7 @@
-/*
- * Merge_Sort.c
- *
- * Sorts an array of integers in ascending order using merge sort, a
- * divide-and-conquer algorithm:
- *   1. Divide: split the array into two halves.
- *   2. Conquer: recursively sort each half.
- *   3. Combine: merge the two sorted halves into one sorted array,
- *      using a temporary buffer.
- *
- * Time complexity : O(n log n) in all cases.
- * Space complexity: O(n) for the temporary merge buffer.
- */
-
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
 
-/* Merges two already-sorted sub-arrays a[left..mid] and
-   a[mid+1..right] into a single sorted run, using temp[] as
-   scratch space, then copies the result back into a[]. */
 static void merge(int a[], int temp[], int left, int mid, int right) {
     int i = left, j = mid + 1, k = left;
 
