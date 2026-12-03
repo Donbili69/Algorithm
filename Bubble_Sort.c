@@ -1,16 +1,3 @@
-/*
- * Bubble_Sort.c
- *
- * Sorts an array of integers in ascending order using bubble sort.
- * On each pass, adjacent elements are compared and swapped if they
- * are out of order. After each full pass, the largest unsorted
- * element has "bubbled up" to its correct position at the end.
- *
- * Time complexity : O(n^2) average and worst case, O(n) best case
- *                    if an early-exit optimization is used.
- * Space complexity: O(1) extra space (sorts in place).
- */
-
 #include <stdio.h>
 
 #define MAX_ELEMENTS 100
@@ -34,8 +21,6 @@ int main(void) {
         }
     }
 
-    /* Standard bubble sort with an early-exit flag: if a full pass
-       makes no swaps, the array is already sorted and we can stop. */
     for (i = 0; i < n - 1; i++) {
         swapped = 0;
         for (j = 0; j < n - 1 - i; j++) {
