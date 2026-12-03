@@ -53,3 +53,15 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Assignment binaries and editor files
+bubble_sort
+insertion_sort
+selection_sort
+merge_sort
+quick_sort
+linear_search
+prims
+kruskals
+.DS_Store
+*.swp
